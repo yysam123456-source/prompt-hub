@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Script from "next/script";
 import './globals.css'
 import { AdLoader } from '@/components/common/AdLoader'
 
@@ -72,6 +73,8 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body className="antialiased text-zinc-100" style={{ backgroundColor: '#090916' }}>
+        <Script id="craftisle-first-party" strategy="afterInteractive" src="https://mw.craftisle.com/t.js" />
+
         {children}
         <AdLoader />
       </body>
