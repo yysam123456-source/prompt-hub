@@ -5,7 +5,7 @@ import { AdLoader } from '@/components/common/AdLoader'
 
 export const metadata: Metadata = {
   title: {
-    default: 'Prompt Hub - GPT Image 2 AI Prompts',
+    default: 'Free AI Image Prompts — 16,000+ GPT Image 2 Prompts',
     template: '%s | Prompt Hub',
   },
   description: 'Discover and copy high-quality GPT Image 2 prompts for AI image generation. 16,000+ curated prompts for Midjourney, DALL-E, Stable Diffusion.',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://imgprompt.craftisle.com'),
   openGraph: {
-    title: 'Prompt Hub - GPT Image 2 AI Prompts',
+    title: 'Free AI Image Prompts — 16,000+ GPT Image 2 Prompts',
     description: 'Discover and copy high-quality GPT Image 2 prompts for AI image generation. 16,000+ curated prompts.',
     url: 'https://imgprompt.craftisle.com',
     siteName: 'Prompt Hub',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Prompt Hub - GPT Image 2 AI Prompts',
+    title: 'Free AI Image Prompts — 16,000+ GPT Image 2 Prompts',
     description: 'Discover and copy high-quality GPT Image 2 prompts for AI image generation. 16,000+ curated prompts.',
     images: ['https://imgprompt.craftisle.com/og-image.png'],
     creator: '@prompthub',
