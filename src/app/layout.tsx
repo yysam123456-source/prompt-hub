@@ -56,9 +56,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
   },
-  verification: {
-    google: 'your-google-verification-code', // 替换为实际的 Google Search Console 验证代码
-  },
 }
 
 export default function RootLayout({
