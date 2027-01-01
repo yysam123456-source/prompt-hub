@@ -114,7 +114,38 @@ export async function generateMetadata({
   if (!p) return { title: 'Prompt Not Found' }
 
   const cat = getCategoryConfig(p.category || 'other')
-  const title = `${p.title} — ${cat.label} AI Image Prompt`
+  // 2027-01-01：标题长度治理。原先 `${p.title} — ${cat.label} AI Image Prompt` + 模板后缀
+  //   会把大量中文标题推到 80–91 字符（全站审计 title>60 的 128 条主要来自这里）。
+  //   CJK 按 2 个宽度算，整条标题预算 60：先砍标题本体，预算不够就连后缀一起省掉。
+  const width = (str: string) => {
+    let w = 0
+    for (const ch of str) {
+      w += /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF00-\uFF60\uFFE0-\uFFE6]/.test(ch) ? 2 : 1
+    }
+    return w
+  }
+  const clip = (str: string, budget: number) => {
+    let out = ''
+    let w = 0
+    for (const ch of str) {
+      const cw = width(ch)
+      if (w + cw > budget - 1) break
+      out += ch
+      w += cw
+    }
+    return out.trimEnd() + '…'
+  }
+  const suffix = ` — ${cat.label} AI Image Prompt`
+  const tailWidth = width(' | Prompt Hub')
+  let title: string
+  const budget = 60 - tailWidth - width(suffix)
+  if (width(p.title) <= budget) {
+    title = `${p.title}${suffix}`
+  } else if (budget >= 16) {
+    title = `${clip(p.title, budget)}${suffix}`
+  } else {
+    title = clip(p.title, 60 - tailWidth)
+  }
   const body = (p.prompt || '').replace(/\s+/g, ' ').trim()
   const description = (
     body
