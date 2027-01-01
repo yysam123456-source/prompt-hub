@@ -51,6 +51,10 @@ const urls = [];
 urls.push({ loc: `${BASE}/`, priority: '1.0', changefreq: 'daily' });
 urls.push({ loc: `${BASE}/category/`, priority: '0.8', changefreq: 'weekly' });
 urls.push({ loc: `${BASE}/template/`, priority: '0.7', changefreq: 'weekly' });
+// 合规 / 信息页（AdSense 审核要求站点可访问的隐私政策、条款、关于、联系）
+for (const slug of ['about', 'contact', 'privacy', 'terms']) {
+  urls.push({ loc: `${BASE}/${slug}/`, priority: '0.3', changefreq: 'yearly' });
+}
 
 // Category pillar (cornerstone) pages — clean static silo URLs
 for (const cat of CATEGORY_SLUGS) {

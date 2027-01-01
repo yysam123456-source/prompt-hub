@@ -350,8 +350,17 @@ function Footer() {
           <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
             GitHub
           </a>
-          <Link href="/about" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
+          <Link href="/about/" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
             About
+          </Link>
+          <Link href="/privacy/" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
+            Privacy
+          </Link>
+          <Link href="/terms/" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
+            Terms
+          </Link>
+          <Link href="/contact/" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
+            Contact
           </Link>
         </div>
       </div>
