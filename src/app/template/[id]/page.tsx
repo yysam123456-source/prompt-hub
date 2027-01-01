@@ -221,8 +221,6 @@ export default async function TemplateDetailPage({
             ))}
         </div>
 
-        {/* When to Use */}
-        {t.useWhen && (
           {/* 2027-01-01：模板详情页此前正文 ~120 词（审计最薄的一批）。补齐「怎么用」
               的通用说明：把 guidance 与 pitfalls 变成可操作的三步，含模板名，非重复文案。 */}
           <section className="mt-12 max-w-3xl" aria-labelledby="how-to-use-template">
@@ -246,6 +244,8 @@ export default async function TemplateDetailPage({
             </p>
           </section>
 
+        {/* When to Use */}
+        {t.useWhen && (
           <section className="mt-12">
             <h2 className="text-2xl font-bold text-zinc-100">When to Use</h2>
             <p className="mt-3 leading-relaxed text-zinc-300">{t.useWhen}</p>
