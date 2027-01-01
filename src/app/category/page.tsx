@@ -133,6 +133,94 @@ export default function CategoryHubPage() {
           </div>
         </section>
 
+        {/* 2027-01-01：/category/ 索引页静态正文只有 117 词（全站最薄的公开页之一）。
+            在 16 个分类卡片之后补一段服务端说明与 3 条 FAQ，并把 FAQPage 结构化数据落到静态 HTML。 */}
+        <section className="mb-16 max-w-3xl" aria-labelledby="how-categories-work">
+          <h2 id="how-categories-work" className="text-2xl font-bold text-zinc-100 mb-4">
+            How the categories are organised
+          </h2>
+          <p className="text-zinc-400 mb-4">
+            Every prompt in Prompt Hub belongs to exactly one category — the discipline it was written
+            for, such as photography, illustration, product shots or UI mockups. A prompt can also carry
+            several style and scene tags, which is what the search box matches on when you want, for
+            example, a watercolour version of a product photo.
+          </p>
+          <p className="text-zinc-400 mb-4">
+            Each category page has a written introduction explaining what the category is good for, a
+            short FAQ, a browsable image grid and a compact index linking every prompt in that category.
+            If you are not sure where to start, open the category closest to what the picture is for;
+            browsing a category is usually faster than guessing keywords.
+          </p>
+          <p className="text-zinc-400 mb-10">
+            Every prompt is free to copy and needs no account. Templates are a separate section: they
+            describe a reusable structure for a whole family of images rather than one finished prompt,
+            and are linked from the navigation bar at the top of this site.
+          </p>
+
+          <h2 className="text-2xl font-bold text-zinc-100 mb-4">Frequently asked questions</h2>
+          <dl className="space-y-5">
+            <div>
+              <dt className="font-semibold text-zinc-200">Which category should I start with?</dt>
+              <dd className="mt-1 text-zinc-400">
+                Start from the output you need: a photograph goes to photography, a logo or icon to the
+                logo and icon categories, a screenshot mockup to the UI or tech categories. If a prompt
+                does not fit, the Other category collects mixed-media ideas.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-zinc-200">Can one prompt appear in two categories?</dt>
+              <dd className="mt-1 text-zinc-400">
+                No. Each prompt is filed under one category so the counts stay honest. Cross-category
+                discovery is done through tags and the search box rather than duplicate listings.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-zinc-200">Do I need an account to copy a prompt?</dt>
+              <dd className="mt-1 text-zinc-400">
+                No account, no sign-up and no payment. Open a prompt, copy the text and paste it into any
+                image model. The full text is shown on the page, so it also works with browser
+                translation or a plain text copy.
+              </dd>
+            </div>
+          </dl>
+        </section>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: "Which category should I start with?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Start from the output you need: a photograph goes to photography, a logo or icon to the logo and icon categories, a screenshot mockup to the UI or tech categories. If a prompt does not fit, the Other category collects mixed-media ideas.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Can one prompt appear in two categories?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "No. Each prompt is filed under one category so the counts stay honest. Cross-category discovery is done through tags and the search box rather than duplicate listings.",
+                  },
+                },
+                {
+                  "@type": "Question",
+                  name: "Do I need an account to copy a prompt?",
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "No account, no sign-up and no payment. Open a prompt, copy the text and paste it into any image model.",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
+
         <Suspense
           fallback={
             <div className="py-20 text-center text-zinc-400">Loading prompts…</div>

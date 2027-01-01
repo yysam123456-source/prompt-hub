@@ -223,6 +223,29 @@ export default async function TemplateDetailPage({
 
         {/* When to Use */}
         {t.useWhen && (
+          {/* 2027-01-01：模板详情页此前正文 ~120 词（审计最薄的一批）。补齐「怎么用」
+              的通用说明：把 guidance 与 pitfalls 变成可操作的三步，含模板名，非重复文案。 */}
+          <section className="mt-12 max-w-3xl" aria-labelledby="how-to-use-template">
+            <h2 id="how-to-use-template" className="text-2xl font-bold text-zinc-100 mb-4">
+              How to use the {t.title} template
+            </h2>
+            <p className="text-zinc-400 mb-4">
+              A template is a blueprint, not a single finished prompt. Read the guidance below, pick one
+              style and one scene that fit your subject, then write the shot you actually want in the
+              order the guidance lists: subject first, then setting, then camera or rendering details.
+            </p>
+            <ol className="list-decimal pl-6 space-y-2 text-zinc-400 mb-4">
+              <li>Copy the guidance lines that apply and drop the ones that do not.</li>
+              <li>Replace the example subject with your own object, person or scene in one sentence.</li>
+              <li>Add the constraint you care about most (aspect ratio, visible text, lighting) last.</li>
+            </ol>
+            <p className="text-zinc-400">
+              Check the pitfalls section before generating: most failed images in this family come from
+              the two or three vague phrases listed there. When a result is close but not right, change
+              one variable at a time rather than rewriting the whole prompt.
+            </p>
+          </section>
+
           <section className="mt-12">
             <h2 className="text-2xl font-bold text-zinc-100">When to Use</h2>
             <p className="mt-3 leading-relaxed text-zinc-300">{t.useWhen}</p>
