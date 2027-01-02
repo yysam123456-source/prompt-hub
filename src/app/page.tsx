@@ -347,6 +347,9 @@ function Footer() {
           </a>
         </p>
         <div className="flex gap-6">
+          <a href="https://craftisle.com" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
+            Craftisle
+          </a>
           <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-sm text-zinc-500 transition-all duration-300 hover:text-purple-400 hover:translate-y-[-2px] inline-block">
             GitHub
           </a>
